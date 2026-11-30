@@ -1,0 +1,9 @@
+id,material,process,process_type,E,Rm,Rm_lo,Rm_hi,d,KIc,KIc_lo,KIc_hi,excluded,exclusion_reason,status,source
+Ti64ELI-CNC,Ti-6Al-4V ELI (Grade 23),5-axis CNC milling from billet,CNC,113.8,860,825,900,4.43,75,60,90,False,,illustrative,"Typical handbook values (ASTM F136 / MMPDS-type ranges), not verified"
+Ti64-LPBF,Ti-6Al-4V (LPBF + HIP),Laser powder bed fusion + HIP,AM,110,950,880,1050,4.43,55,40,70,False,,illustrative,"Typical AM literature ranges, not verified"
+Al7075-CNC,Al 7075-T6,CNC milling from plate,CNC,71.7,572,524,590,2.81,26,20,29,False,,illustrative,"Typical handbook values, not verified"
+Al2219-CNC,Al 2219-T87,CNC milling from plate,CNC,73.1,476,440,490,2.84,36,30,40,False,,illustrative,"Typical handbook values (cryogenic-grade alloy), not verified"
+AlSi10Mg-LPBF,AlSi10Mg,Laser powder bed fusion + stress relief,AM,70,400,330,460,2.67,20,15,25,False,,illustrative,"Typical AM literature ranges, not verified"
+Scalmalloy-LPBF,Scalmalloy (Al-Mg-Sc),Laser powder bed fusion + ageing,AM,70,520,490,540,2.67,25,20,30,False,,illustrative,"Vendor-type datasheet ranges, not verified"
+IN718-LPBF,Inconel 718,Laser powder bed fusion + HIP + ageing,AM,200,1300,1200,1400,8.19,90,70,110,False,,illustrative,"Typical AM literature ranges, not verified"
+SS316L-CNC,AISI 316L,CNC milling from bar,CNC,193,515,485,600,8.0,112,100,130,False,,illustrative,"Typical handbook values, not verified"

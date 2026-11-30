@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Wrapper so you never need to "activate" the venv:  ./c5 <command>
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -x "$DIR/.venv/bin/c5" ]; then echo "Not installed yet - run ./install.sh first."; exit 1; fi
+exec "$DIR/.venv/bin/c5" "$@"

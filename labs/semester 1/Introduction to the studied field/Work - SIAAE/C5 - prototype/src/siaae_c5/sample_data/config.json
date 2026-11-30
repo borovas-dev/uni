@@ -1,0 +1,38 @@
+{
+  "_note": "Illustrative baseline configuration for the C5 prototype. Every value can be edited here, in the GUI, or with `c5 set config <key> <value>`.",
+  "part": {
+    "volume_cm3": 120,
+    "N_baseline": 5,
+    "hours_per_year": 8760
+  },
+  "weights": {
+    "smarts_swings": {"E": 60, "Rm": 60, "KIc": 60, "d": 100, "price": 15},
+    "rank_sum_ranks": {"E": 3, "Rm": 3, "KIc": 3, "d": 1, "price": 5},
+    "strict_budget_swings": {"E": 40, "Rm": 40, "KIc": 40, "d": 60, "price": 100}
+  },
+  "screening": {
+    "E_min": 60,
+    "Rm_min": 300,
+    "KIc_min": 20,
+    "d_max": 6.0,
+    "price_max": null
+  },
+  "fixed_bounds": {
+    "E": [40, 220],
+    "Rm": [200, 1500],
+    "KIc": [10, 130],
+    "d": [1.5, 9.0],
+    "price": [0, 3000]
+  },
+  "budget": {
+    "growth_limit": 1.30,
+    "absolute_eur": null
+  },
+  "am_knockdown": 0.9,
+  "scenarios": {
+    "optimistic": {"cost_factor": -0.15, "vM_factor": -0.15, "N": 10, "mech": "upper"},
+    "baseline":   {"cost_factor": 0.0,   "vM_factor": 0.0,   "N": 5,  "mech": "nominal"},
+    "moderate":   {"cost_factor": 0.30,  "vM_factor": 0.30,  "N": 1,  "mech": "lower"},
+    "stress":     {"cost_factor": 0.50,  "vM_factor": 0.60,  "N": 1,  "mech": "lower_am"}
+  }
+}

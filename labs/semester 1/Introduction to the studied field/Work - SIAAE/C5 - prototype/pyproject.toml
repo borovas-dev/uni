@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siaae-c5"
+version = "0.1.0"
+description = "C5 computational prototype: cost model, screening, SMARTS/TOPSIS/CRITIC ranking and scenario analysis for rover component material-process selection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "streamlit>=1.36",
+    "plotly>=5.20",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+c5 = "siaae_c5.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+siaae_c5 = ["sample_data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
