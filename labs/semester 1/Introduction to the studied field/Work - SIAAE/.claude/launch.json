@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "c5-gui",
+      "runtimeExecutable": "/Users/borowik/Documents/uni/labs/semester 1/Introduction to the studied field/Work - SIAAE/C5 - prototype/.venv/bin/python",
+      "runtimeArgs": ["-m", "streamlit", "run", "/Users/borowik/Documents/uni/labs/semester 1/Introduction to the studied field/Work - SIAAE/C5 - prototype/src/siaae_c5/gui.py", "--server.port", "8517", "--server.headless", "true", "--browser.gatherUsageStats", "false"],
+      "port": 8517
+    }
+  ]
+}

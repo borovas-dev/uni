@@ -38,10 +38,7 @@
   "C_Cpp_Runner.compilerArgs": [],
   "C_Cpp_Runner.linkerArgs": [],
   "C_Cpp_Runner.includePaths": [],
-  "C_Cpp_Runner.includeSearch": [
-    "*",
-    "**/*"
-  ],
+  "C_Cpp_Runner.includeSearch": ["*", "**/*"],
   "C_Cpp_Runner.excludeSearch": [
     "**/build",
     "**/build/**",
@@ -74,5 +71,6 @@
   "terminal.integrated.suggest.inlineSuggestion": "off",
   "debug.showInlineBreakpointCandidates": false,
   "antigravity.enableInlineDiff": false,
-  "notebook.experimental.generate": false
+  "notebook.experimental.generate": false,
+  "markdown.validate.enabled": true
 }
