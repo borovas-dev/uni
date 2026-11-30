@@ -18,11 +18,25 @@ from siaae_c5.pareto import pareto_mask
 
 st.set_page_config(page_title="C5 – SIAAE prototype", layout="wide", page_icon="🛰️")
 st.markdown("""<style>
-div[data-testid="stMetricValue"] {font-size: 1.6rem;}
+div[data-testid="stMetricValue"] {font-size: 1.5rem;}
+div[data-testid="stMetricValue"] > div, div[data-testid="stMetricLabel"] div, div[data-testid="stMetricLabel"] p
+  {white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+   overflow-wrap: anywhere; line-height: 1.25;}
 .block-container {padding-top: 1.6rem;}
 </style>""", unsafe_allow_html=True)
 
 ss = st.session_state
+
+
+def chart(container, fig, key: str) -> None:
+    """Show a Plotly figure with its title as a Streamlit heading instead of inside the plot, so the title can
+    never overlap the legend or the hover toolbar, and long titles wrap instead of being clipped."""
+    title = fig.layout.title.text
+    if title:
+        container.markdown(f"**{title}**")
+        fig.update_layout(title=None, margin=dict(t=44))  # room for the hover toolbar
+    container.plotly_chart(fig, width="stretch", key=key, config={"displaylogo": False})
+
 
 
 # ------------------------------------------------------------------ state
@@ -191,13 +205,17 @@ with st.sidebar:
     sc_N = float(ds.config["scenarios"][scenario].get("N", 5))
     override = st.checkbox(f"Override batch size (scenario uses N = {sc_N:g})", key=K("ovN"))
     N = st.number_input("N", 1, 100000, int(sc_N), key=K("N")) if override else None
-    weight_set = st.selectbox("Weights", list(WEIGHT_SETS), format_func=WEIGHT_SETS.get, key=K("ws"))
+    weight_set = st.selectbox("Weights", list(WEIGHT_SETS), format_func=WEIGHT_SETS.get, key=K("ws"),
+                              help="Method default = SMARTS uses swing weights, TOPSIS uses Rank Sum weights (C2 §3). "
+                                   "CRITIC = objective control weights; strict budget = price importance raised (C4 §2d).")
     custom = None
     if weight_set == "custom":
         st.caption("Importance points (normalised automatically)")
         custom = {k: st.slider(CRIT[k].name, 0, 100, int(ds.config["weights"]["smarts_swings"][k]), key=K(f"cu_{k}"))
                   for k in CRIT_KEYS}
-    method = st.selectbox("Main method", list(METHODS), format_func=METHODS.get, key=K("meth"))
+    method = st.selectbox("Main method", list(METHODS), format_func=METHODS.get, key=K("meth"),
+                          help="SMARTS (fixed bounds) normalises against fixed reference ranges, so adding or removing "
+                               "a variant cannot reorder the others (rank-reversal resistant control, C4 §3).")
 
     st.divider()
     st.header("Data")
@@ -282,13 +300,13 @@ with T_OVER:
         "4. **🏆 Ranking** compares all four methods; **🌪️ Scenarios** shows how stable the recommendation is.\n"
         "5. **💾 Save** in the sidebar writes your edits to `data/`; **📤 Export** produces a full reproducible report.")
     if not compare.empty:
-        st.plotly_chart(charts.method_scores(compare), width="stretch", key="pc1")
+        chart(st, charts.method_scores(compare), "pc1")
 
 # ------------------------------------------------------------------ cost
 with T_COST:
     st.subheader(f"Unit cost c(N) – scenario *{scenario}*, N = {res.N:g}")
     st.latex(r"c(N)=c_L+c_M+c_E+c_I+\frac{c_S}{N}+c_P+c_Q+c_F")
-    st.plotly_chart(charts.cost_breakdown(res.costs), width="stretch", key="pc2")
+    chart(st, charts.cost_breakdown(res.costs), "pc2")
     show_cols = ["mass_kg", "rI"] + list(COST_COMPONENTS) + ["c(N)"]
     st.dataframe(res.costs[show_cols].sort_values("c(N)").style.format("{:,.2f}"), width="stretch")
     st.caption("rI = machine hourly rate [€/h]; cS/N = setup cost spread over the batch. All values in € per unit.")
@@ -314,12 +332,12 @@ with T_RANK:
         st.dataframe(disp.style.format("{:.3f}", subset=[c for c in disp.columns if c.endswith("score")]),
                      width="stretch")
         c1, c2 = st.columns([3, 2])
-        c1.plotly_chart(charts.method_scores(compare), width="stretch", key="pc3")
-        c2.plotly_chart(charts.weights_bar(res.weights), width="stretch", key="pc4")
+        chart(c1, charts.method_scores(compare), "pc3")
+        chart(c2, charts.weights_bar(res.weights), "pc4")
         st.subheader(f"Detail – {METHODS[method]}")
         st.dataframe(res.ranking.join(res.matrix).style.format("{:,.3f}"), width="stretch")
         if method.startswith("smarts"):
-            st.plotly_chart(charts.contributions(res.ranking), width="stretch", key="pc5")
+            chart(st, charts.contributions(res.ranking), "pc5")
         else:
             st.caption("TOPSIS score C = d⁻ / (d⁺ + d⁻): distance to anti-ideal relative to both distances.")
         st.download_button("⬇️ Download this ranking (CSV)", res.ranking.join(res.matrix).to_csv().encode(),
@@ -345,10 +363,10 @@ with T_SCEN:
     c1.dataframe(H["summary"].style.format({"rank-1 share": "{:.0%}", "top-3 share": "{:.0%}",
                                             "screened out": "{:.0%}", "mean rank": "{:.2f}", "worst rank": "{:.0f}"}),
                  width="stretch")
-    c2.plotly_chart(charts.rank1_share(H["summary"]), width="stretch", key="pc6")
-    st.plotly_chart(charts.rank_heatmap(H["runs"]), width="stretch", key="pc7")
+    chart(c2, charts.rank1_share(H["summary"]), "pc6")
+    chart(st, charts.rank_heatmap(H["runs"]), "pc7")
     lw = res.weight_set if res.weight_set in analysis.ROBUST_WEIGHT_SETS else "swing"
-    st.plotly_chart(charts.scenario_lines(H["runs"], method, lw), width="stretch", key="pc8")
+    chart(st, charts.scenario_lines(H["runs"], method, lw), "pc8")
 
     st.subheader(f"Weight sensitivity (one at a time) – {METHODS[method]}")
     st.caption(f"How many percentage points one weight must move (others rescaled proportionally) before "
@@ -382,7 +400,7 @@ with T_PARETO:
     pdf = pdf[pdf["pass"]].copy()
     if len(pdf):
         pdf["pareto"] = pareto_mask(pdf, ["mass_kg", "price"])
-        st.plotly_chart(charts.pareto(pdf), width="stretch", key="pc9")
+        chart(st, charts.pareto(pdf), "pc9")
         st.dataframe(pdf.drop(columns=["pass"]).sort_values("price").style.format(
             {k: "{:,.2f}" for k in CRIT_KEYS + ["mass_kg"]}), width="stretch")
         st.caption("A variant is Pareto-optimal if no other passing variant is both lighter and cheaper.")

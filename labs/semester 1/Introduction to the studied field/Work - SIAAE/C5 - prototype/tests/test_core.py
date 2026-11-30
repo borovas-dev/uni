@@ -159,3 +159,12 @@ def test_save_load_roundtrip(tmp_path, sample):
     again = io.load(tmp_path)
     pd.testing.assert_frame_equal(sample.variants, again.variants)
     assert again.config == sample.config
+
+
+def test_every_chart_builds(sample):
+    """Smoke test: every figure used by the GUI and the report can be built from the sample data."""
+    from siaae_c5 import report
+    import tempfile, pathlib
+    with tempfile.TemporaryDirectory() as d:
+        out = report.write_report(sample, pathlib.Path(d))
+        assert (out / "report.html").stat().st_size > 10_000

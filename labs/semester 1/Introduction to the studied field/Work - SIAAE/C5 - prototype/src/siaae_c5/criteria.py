@@ -86,13 +86,13 @@ COST_COMPONENTS = {
 
 METHODS = {
     "smarts_minmax": "SMARTS (min–max)",
-    "smarts_fixed": "SMARTS (fixed bounds, rank-reversal resistant)",
+    "smarts_fixed": "SMARTS (fixed bounds)",
     "topsis_vector": "TOPSIS (vector norm.)",
     "topsis_minmax": "TOPSIS (min–max norm.)",
 }
 
 WEIGHT_SETS = {
-    "default": "Method default (SMARTS → swing, TOPSIS → Rank Sum)",
+    "default": "Method default",
     "swing": "SMARTS swing weights (C2 §3.1)",
     "rank_sum": "Rank Sum weights (C2 §3.2)",
     "critic": "CRITIC objective weights (C2 §4)",
