@@ -36,4 +36,4 @@ ich habe lernen muessen
 Wahrscheinlich - prawdopodobnie
 sofort - natychmiast
 
-Tytuł - gestern. 
+hausaufgabe: Gestern

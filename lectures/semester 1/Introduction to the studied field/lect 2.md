@@ -17,12 +17,13 @@ Interstitial alloys are solid solutions where small atoms occupy space between l
 Where solubility limit is exceeded, the metal enters an intermediate phase and can crystallize. The crystalline structure is different of pure metal's.
 
 Types of interm. phases:
+
 > 1. metallic compounds (metal & nonmetal)
 > 2. intermetallic compounds (metal & metal)
 
 # Deformations
 
-Enough force applied to a material causes a deformation. 
+Enough force applied to a material causes a deformation.
 
 ## Elastic deformation
 
@@ -43,13 +44,13 @@ Dislocating motion is the easiest in metals in comparison to other materials, be
 
 Mixed dislocations - both perpendicular & parallel dislocations
 
-2. Slip - Possesses a slip system. 
+2. Slip - Possesses a slip system.
 
 Two planes shift in the direction of highest linear density.
 
 Work hardening - after being deformed, a metal becomes stronger and resistant to new deformations.
 
-Recrystallization - a hardened material can bloom new crystals, which are weaker and cause the hardened material to return to initial strength. 
+Recrystallization - a hardened material can bloom new crystals, which are weaker and cause the hardened material to return to initial strength.
 
 ## Cold work
 
@@ -114,6 +115,7 @@ Ceramics vs. glasses
 Ceramics: Inorganic, nonmetallic, **crystalline**
 
 Glasses: Inorganic, nonmetallic, **no crystal structure**
+
 > normally used in low-tech
 > in the future, high-tech (e.g. fiber optics)
 
@@ -127,11 +129,13 @@ Ceramics have ionic or covalent bonds. THey consist of **oxides, nitrides, carbi
 > electrical isolators
 
 Classification:
+
 > natural (e.g. rocks)
 > industrial (e.g. cmeent)
 > advanced (e.g. cutting tools)
 
 Processing techniques:
+
 > low-temp setting - concrete
 > melting - glass
 > paste (slip) shaping, then firing - bricks
@@ -140,6 +144,7 @@ Processing techniques:
 > vitrification
 
 Common ceramic components:
+
 > alumina (Al2O3)
 > silicon carbide (SiC)
 > silicon nitride (Si3N4)
@@ -147,3 +152,16 @@ Common ceramic components:
 > sialons (Si3Al3O3N5)
 > glasses
 
+The super-saturated (alpha) solid solution is ordinarily heated to intermediate T0 (T2) at which T0 diffusion rates become apprecative.
+
+The 0 percitipate phase begins to form at fine 4% Cu (aging)
+
+Alpha - solution of copper in aluminum. CuAl2
+
+CuAl2 -> Theta phase
+
+G.P. zones -> Theta 0 -> Theta 1 -> Theta
+
+Overaging - strenght and capability decreases with age after a maximum point of strenght has been crossed. Strenght (sigma) in MPa
+
+We need unconventional materials, as creep is an important factor whenever the operating temperature reaches around 0.4 Tm (absolute melting temperature)
