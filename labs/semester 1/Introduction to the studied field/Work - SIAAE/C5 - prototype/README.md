@@ -43,6 +43,8 @@ Already have the folder (e.g. a git clone)? Just run `./install.sh` (Windows: `i
 
 If `~/.local/bin` is on your PATH, the installer also creates a global `c5` command.
 
+On Windows, `c5.bat` runs the tool as `.venv\Scripts\python.exe -m siaae_c5`, not through the pip-generated `c5.exe`, because Device Guard / App Control policies on managed (e.g. university) accounts block that unsigned launcher. If `c5.bat` is blocked too, run the same command by hand from the install folder: `.venv\Scripts\python.exe -m siaae_c5 gui`.
+
 ### GUI tour
 - **Sidebar** – scenario, batch size N, weight set, main method; **Save / Discard / Reset** for the data.
 - **📋 Data** – editable tables for variants and C3 cost inputs (add/delete rows, hover headers for units).
