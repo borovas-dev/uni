@@ -2,33 +2,22 @@
 #include <cstdlib>
 #include <ctime>
 
-using namespace std;
-
-void fill(int tab[], int N)
-{
-    for (int i = 0; i < N; i++)
-    {
-        tab[i] = rand() % 11 - 5;
-    }
-}
-
-void display(int tab[], int N)
-{
-    for (int i = 0; i < N; i++)
-    {
-        cout << tab[i] << " ";
-    }
-    cout << endl;
-}
-
-int main()
-{
+void fill(int tab[], int& N) {
     srand(time(NULL));
-    const int N = 10;
-    int tab[N];
+    for(int i=0; i < N; i++) {
+        tab[i] =  rand() % 11 - 5;
+    }
+}
+void display(int tab[], int& N) {
+    fill(0, N);
+    for(int i=0; i < N; i++) {
+        std::cout << tab[i] << " \n";
+    }
+}
 
-    fill(tab, N);
-    display(tab, N);
-
-    return 0;
+int main() {
+    int N;
+    std::cout << "how many numbers do you want in the array?\n";
+    std::cin >> N;
+    display(0, N);
 }
